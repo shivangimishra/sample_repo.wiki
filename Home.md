@@ -33,6 +33,11 @@ saveDataQueue
 <td>
 Services\lib\
 worker.js
+(Created from
+exports.dispatchTask
+function of
+Services\lib\dispatcher.js
+file )
 </td>
 <td>
 Gets list of records from
@@ -60,6 +65,11 @@ Queue
 Services\lib\
 masterSync
 Worker.js
+(Created from
+exports.dispatchTask
+function of
+Services\lib\dispatcher.js
+file )
 </td>
 <td>
 Gets list of records from
@@ -87,6 +97,13 @@ optionalData)
 <td>
 Services\lib\
 dispatcher.js
+(It can be created from
+processStuckedBatch/
+saveDataQueue/
+masterDataQueue/
+processFailedBatch from
+Services\lib\dispatcher.js
+file)
 </td>
 <td>
 Created for message passing to
@@ -116,6 +133,11 @@ Batch
 <td>
 Services\lib\
 worker.js
+(Created from
+exports.dispatchTask
+function of
+Services\lib\dispatcher.js
+file )
 </td>
 <td>
 Gets list of records from
@@ -148,6 +170,11 @@ Batch
 <td>
 Services\lib\
 worker.js
+(Created from
+exports.dispatchTask
+function of
+Services\lib\dispatcher.js
+file )
 </td>
 <td>
 Gets list of records from
@@ -196,10 +223,15 @@ Inter- Dependencies if any
 <td>
 csvBatch
 Process
+(Jobdata includes batchid,
+csvid, locationid, jsonid,
+uniqueid, isretryforerror)
 </td>
 <td>
 Services\lib\
 worker.js
+(Created from
+Services\lib\dispatcher.js)
 </td>
 <td>
 Get records from ‘csvbatchinfo’ table
@@ -224,10 +256,13 @@ are created per batch wise.
 <td>
 handleStucked
 Csv
+(Jobdata includes csvid,
+type)
 </td>
 <td>
 Services\lib\
 dispatcher.js
+(Created from same file)
 </td>
 <td>
 Fetches list of records from ‘csvinfo’
@@ -251,10 +286,13 @@ each
 <td>
 handleFailure
 Mode
+(Jobdata includes csvid,
+uniqueid, type)
 </td>
 <td>
 Services\lib\
 dispatcher.js
+(Created from same file)
 </td>
 <td>
 Gets the list of all failed ‘csvinfo’
@@ -276,10 +314,15 @@ makes job of this type for each
 <td>
 handleFailed
 Csv
+(Jobdata includes csvid,
+uniqueid,
+shouldcheckfornotinsertedb
+atch, type)
 </td>
 <td>
 Services\lib\
 dispatcher.js
+(Created from same file)
 </td>
 <td>
 Gets content of failed ‘csvinfo’ record,
@@ -302,12 +345,14 @@ process failed CSV
 </td>
 <td>
 handleFailed
-Batch
-Records
+Batch Records
+(Jobdata includes csvid,
+uniqueid, type)
 </td>
 <td>
 Services\lib\
 dispatcher.js
+(Created from same file)
 </td>
 <td>
 Gets list of ‘failed’ batches, if any if its
@@ -351,6 +396,13 @@ Inter- Dependencies if any
 Eyefin
 ityPat
 ientApi
+(Jobdata includes
+uniqueid, accesstoken,
+tenantid, locationid,
+fromlastmodifieddate,
+tolastmodifieddate,
+pageno, officeid,
+refreshtoken, clientid)
 </td>
 <td>
 Services\
@@ -359,6 +411,7 @@ Eyefinity
 \Eyefinity
 Dispatcher
 .js
+(Created from same file)
 </td>
 <td>
 Created to fetch patient
@@ -387,6 +440,12 @@ sync
 Eyefinity
 Appointm
 entapi
+(Jobdata includes
+uniqueid, accesstoken,
+tenantid, locationid,
+fromlastmodifieddate,
+tolastmodifieddate,
+providerid, pageno )
 </td>
 <td>
 Services\
@@ -395,6 +454,7 @@ nity\Eye
 finityDi
 spatcher
 .js
+(Created from same file)
 </td>
 <td>
 Created to fetch 
@@ -425,6 +485,12 @@ data sync
 <td>
 Eyefinity
 OrderApi
+(Jobdata includes
+uniqueid, accesstoken,
+tenantid, locationid,
+fromlastmodifieddate,
+tolastmodifieddate,
+pageno)
 </td>
 <td>
 Services\
@@ -433,6 +499,7 @@ nity\Eye
 finityDi
 spatcher
 .js
+(Created from same file)
 </td>
 <td>
 Created to fetch order
@@ -463,6 +530,10 @@ sync
 eyefinit
 yBatchPr
 ocess
+(Jobdata includes batchid,
+apicallid, tenantid,
+locationid, jsonid,
+uniqueid, isretryforerror)
 </td>
 <td>
 Services\
@@ -471,6 +542,9 @@ nity\Eye
 finity
 Worker
 .js
+(Created from
+Services\lib\Eyefinity\EyefinityDi
+spatcher.js)
 </td>
 <td>
 Fetches batch content
@@ -505,6 +579,8 @@ handleStu
 ckedEyef
 inityApi
 Call
+(Jobdata includes
+jobdataid, apicallid, type)
 </td>
 <td>
 Services\
@@ -512,6 +588,7 @@ lib\Eyef
 inity\Eye
 finityDis
 patcher.js
+(Created from same file)
 </td>
 <td>
 Fetches the batches
@@ -541,6 +618,9 @@ handleFa
 iledEye
 finityApi
 Calls
+(Jobdata includes
+jobdataid, apicallid,
+uniqueid, type)
 </td>
 <td>
 Services\
@@ -549,6 +629,7 @@ inity\Eye
 finityDi
 spatc
 her.js
+(Created from same file)
 </td>
 <td>
 Creates ‘handle
@@ -574,6 +655,11 @@ type of job
 handleFa
 iledEyef
 inityApi
+(Jobdata includes
+jobdataid, apicallid,
+uniqueid,
+shouldcheckfornotinserte
+dbatch, type)
 </td>
 <td>
 Services\
@@ -582,6 +668,7 @@ inity\Eye
 finityDi
 spatc
 her.js
+(Created from same file)
 </td>
 <td>
 Gets content from 
@@ -611,6 +698,9 @@ Failed
 Eyefini
 tyBatch
 Records
+(Jobdata includes
+jobdataid, apicallid,
+uniqueid, type)
 </td>
 <td>
 Services\
@@ -618,6 +708,7 @@ lib\Eyefi
 nity\Eye
 finityDis
 patcher.js
+(Created from same file)
 </td>
 <td>
 Gets batches from 
@@ -646,6 +737,11 @@ process
 Appoint
 mentWri
 teback
+(Jobdata includes
+jobdataid, spltid,
+uniqueid, tenantid,
+locationid, accesstoken,
+officeid)
 </td>
 <td>
 Services\
@@ -653,6 +749,7 @@ lib\Eyefi
 nity\Eye
 finityWri
 teback.js
+(Created from same file)
 </td>
 <td>
 Gets a list of 
