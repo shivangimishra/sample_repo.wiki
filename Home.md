@@ -444,7 +444,8 @@ data in DSS
 </td>
 <td>
 handleStucked
-EyefinityApiCall
+EyefinityApi
+Call
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -468,8 +469,9 @@ type of job
 6
 </td>
 <td>
-handleFailedEye
-finityApiCalls
+handleFailed
+EyefinityApi
+Calls
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -516,8 +518,9 @@ calls
 8
 </td>
 <td>
-handleFailedEyefi
-nityBatchRecords
+handleFailed
+EyefinityBatch
+Records
 </td>
 <td>
 Services\lib\Eyefinity\
