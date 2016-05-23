@@ -7,10 +7,296 @@
 <th>
 Serial No
 </th>
-<th style="width:20.17%">
+<th>
 Job Type
 </th>
-<th style="width:29.17%">
+<th>
+Processing defined in file
+</th>
+<th>
+Purpose of it
+</th>
+<th>
+Inter- Dependencies if any
+</th>
+</tr>
+<tr>
+<td>
+1
+</td>
+<td>
+saveDataQueue
+</td>
+<td>
+Services\lib\worker.js
+</td>
+<td>
+Gets list of records from
+‘savedataqueue’ table, processes
+these records, updates statuses of
+tracking/logging tables
+</td>
+<td>
+If ECPA Omate bulk data
+request comes, then
+‘saveDataQueue’ type job is
+created
+</td>
+</tr>
+<tr>
+<td>
+2
+</td>
+<td>
+masterDataQueue
+</td>
+<td>
+Services\lib\masterSyncWorker.js
+</td>
+<td>
+Gets list of records from
+‘savedataqueue’ table, processes
+these records, updates statuses of
+tracking/logging tables
+</td>
+<td>
+If ECPA Omate master data
+request comes, then
+‘masterDataQueue’ type job
+is created
+</td>
+</tr>
+<tr>
+<td>
+3
+</td>
+<td>
+messageQueue
+</td>
+<td>
+Services\lib\dispatcher.js
+</td>
+<td>
+If called from ‘processStuckedBatch’,
+updates the status in
+‘savedataqueue’ table for each
+record
+</td>
+<td>
+Created with different
+messagetypes and performs
+job accordingly
+</td>
+</tr>
+<tr>
+<td>
+4
+</td>
+<td>
+processStuckedBatch
+</td>
+<td>
+Services\lib\worker.js
+</td>
+<td>
+Gets list of records from
+‘savedataqueue’ table whose status
+is ‘InProgress’,
+Does a select from PMS table if same
+record exists or not for each records,
+and prepares a list of this
+Sends result to ‘messageQueue’ job
+</td>
+<td>
+There is a timer runs at every
+1 minute, who gets the list of
+sync batches whose status is
+‘failed’ or ‘InProgress’ from
+more than 1 hour, and
+creates job of this type for
+each stucked batch
+</td>
+</tr>
+<tr>
+<td>
+5
+</td>
+<td>
+processFailedBatch
+</td>
+<td>
+Services\lib\worker.js
+</td>
+<td>
+Gets list of records from
+‘savedataqueue’ table whose status
+is ‘failed’, processes each record and
+updates its status in ‘savedataqueue’
+table.
+</td>
+<td>
+There is a timer runs at every
+1 minute, who gets the list of
+sync batches whose status is
+‘failed’ from more than 1
+hour, and creates job of this
+type for each failed batch
+</td>
+</tr>
+</table>
+
+### Jobs created for CSV processing
+<hr>
+<table>
+<tr>
+<th>
+Serial No
+</th>
+<th>
+Job Type
+</th>
+<th>
+Processing defined in file
+</th>
+<th>
+Purpose of it
+</th>
+<th>
+Inter- Dependencies if any
+</th>
+</tr>
+<tr>
+<td>
+1
+</td>
+<td>
+csvBatchProcess
+</td>
+<td>
+Services\lib\worker.js
+</td>
+<td>
+Get records from ‘csvbatchinfo’ table
+for the batchid received in jobdata
+Prepares json, applies data type
+validation rules, creates sp_savedata SP
+call for all records, executes them so
+DSS PMS tables will get records now,
+then updates ‘csvbatchinfo’ table
+status for all records
+</td>
+<td>
+When CSV data is being
+processed, this type of jobs
+are created per batch wise.
+</td>
+</tr>
+<tr>
+<td>
+2
+</td>
+<td>
+handleStuckedCsv
+</td>
+<td>
+Services\lib\dispatcher.js
+</td>
+<td>
+Fetches list of records from ‘csvinfo’
+table who have ‘InProgress’ status from
+more than one hour, and updates as
+‘Failed’
+</td>
+<td>
+A timer runs at every 1
+minute. It gets list of records
+of ‘csvinfo’ table who status is
+‘InProgress’ more than 1 hour,
+and makes job of this type for
+each
+</td>
+</tr>
+<tr>
+<td>
+3
+</td>
+<td>
+handleFailureMode
+</td>
+<td>
+Services\lib\dispatcher.js
+</td>
+<td>
+Gets the list of all failed ‘csvinfo’
+records, and creates ‘handleFailedCsv’
+type job for each one
+</td>
+<td>
+A timer runs at every 1
+minute. It gets list of records
+of ‘csvinfo’ table who status is
+‘failed’ more than 1 hour, and
+makes job of this type for each
+</td>
+</tr>
+<tr>
+<td>
+4
+</td>
+<td>
+handleFailedCsv
+</td>
+<td>
+Services\lib\dispatcher.js
+</td>
+<td>
+Gets content of failed ‘csvinfo’ record,
+creates batches out of it, checks and
+inserts the batch in ‘csvbatchinfo’ table
+if same indexed batch does not exists
+for this csvid, prepares jobdata and
+create ‘csvBatchProcess’ type job to
+process the batch
+</td>
+<td>
+Created by
+‘handleFailureMode’ job to
+process failed CSV
+</td>
+</tr>
+<tr>
+<td>
+5
+</td>
+<td>
+handleFailedBatchRecords
+</td>
+<td>
+Services\lib\dispatcher.js
+</td>
+<td>
+Gets list of ‘failed’ batches, if any if its
+batch record exists with ‘failed’ status,
+creates ‘’ type job to process them.
+</td>
+<td>
+Create by ‘handleFailureMode’
+job to process failed records
+</td>
+</tr>
+</table>
+
+### Jobs created for Eyefinity
+<hr>
+<table>
+<tr>
+<th>
+Serial No
+</th>
+<th>
+Job Type
+</th>
+<th>
 Processing defined in file
 </th>
 <th>
@@ -28,15 +314,22 @@ Inter- Dependencies if any
 EyefinityPatientApi
 </td>
 <td>
-Services\lib\Eyefinity\EyefinityDispatcher.js
+Services\lib\Eyefinity\
+EyefinityDispatcher.js
 </td>
 <td>
-Created to fetch patient data from  
+Created to fetch patient data from
 Eyefinity, once data is received in DSS,
-DSS partitions them and divide them into
-batches and stores batches in database.
-Only one job of this type will be created
-for a tenant
+DSS partitions them and divide them
+into batches and stores batches in
+database.
+Only one job of this type will be
+created for a tenant
+</td>
+<td>
+Created at the time of
+Eyefinity patient data 
+sync
 </td>
 </tr>
 <tr>
@@ -44,18 +337,26 @@ for a tenant
 2
 </td>
 <td>
-EyefinityAppointmentapi
+EyefinityAppointment
+api
 </td>
 <td>
-Services\lib\Eyefinity\EyefinityDispatcher.js
+Services\lib\Eyefinity\
+EyefinityDispatcher.js
 </td>
 <td>
-Created to fetch appointment data from
-Eyefinity, once data is received in DSS,
-DSS partitions them and divide them into
-batches and stores batches in database.
-Only one job of this type will be created
-for a tenant
+Created to fetch appointment data
+from Eyefinity, once data is received in
+DSS, DSS partitions them and divide
+them into batches and stores batches
+in database.
+Only one job of this type will be
+created for a tenant
+</td>
+<td>
+Created at the time of
+Eyefinity appointment 
+data sync
 </td>
 </tr>
 <tr>
@@ -66,15 +367,22 @@ for a tenant
 EyefinityOrderApi
 </td>
 <td>
-Services\lib\Eyefinity\EyefinityDispatcher.js
+Services\lib\Eyefinity\
+EyefinityDispatcher.js
 </td>
 <td>
 Created to fetch order data from
 Eyefinity, once data is received in DSS,
-DSS partitions them and divide them into
-batches and stores batches in database.
-Only one job of this type will be created
-for a tenant
+DSS partitions them and divide them
+into batches and stores batches in
+database.
+Only one job of this type will 
+be created for a tenant
+</td>
+<td>
+Created at the time of
+Eyefinity order data 
+sync
 </td>
 </tr>
 <tr>
@@ -85,16 +393,23 @@ for a tenant
 eyefinityBatchProcess
 </td>
 <td>
-Services\lib\Eyefinity\EyefinityWorker.js
+Services\lib\Eyefinity\
+EyefinityWorker.js
 </td>
 <td>
 Fetches batch content from database
-(which is inserted by above jobs –
-EyefinityPatientApi,
+(which is inserted by above jobs
+–EyefinityPatientApi,
 EyefinityAppointmentApi,
 EyefinityOrderApi), creates individual
-entries in Eyefinitybatchinfo table,and
+entries in Eyefinitybatchinfo table, and
 inserts/updates them in DSS database.
+</td>
+<td>
+Created for processing
+Eyefinity
+patient/appointment/order
+data in DSS
 </td>
 </tr>
 <tr>
@@ -102,12 +417,24 @@ inserts/updates them in DSS database.
 5
 </td>
 <td>
-handleStuckedEyefinityApiCall
+handleStuckedEyefinity
+ApiCall
 </td>
 <td>
-Services\lib\Eyefinity\EyefinityDispatcher.js
+Services\lib\Eyefinity\
+EyefinityDispatcher.js
 </td>
 <td>
+Fetches the batches from
+EyefinityBatches table who have been
+stucked with ‘InProgress’ status more
+than 1 hour, marks them as ‘Failed’ so
+that they will be process further
+</td>
+<td>
+A timer runs at every 1
+minute and creates this
+type of job
 </td>
 </tr>
 <tr>
@@ -115,12 +442,23 @@ Services\lib\Eyefinity\EyefinityDispatcher.js
 6
 </td>
 <td>
-handleFailedEyefinityApiCalls
+handleFailedEyefinity
+Api Calls
 </td>
 <td>
-Services\lib\Eyefinity\EyefinityDispatcher.js
+Services\lib\Eyefinity\
+EyefinityDispatcher.js
 </td>
 <td>
+Creates ‘handleFailedEyefinityApi’ and
+‘handleFailedEyefinityBatchRecords’
+for processing failed api call response
+data
+</td>
+<td>
+A timer runs at every 1
+minute and creates this 
+type of job
 </td>
 </tr>
 <tr>
@@ -128,12 +466,23 @@ Services\lib\Eyefinity\EyefinityDispatcher.js
 7
 </td>
 <td>
-handleFailedEyefinityApi
+handleFailedEyefinity
+Api
 </td>
 <td>
-Services\lib\Eyefinity\EyefinityDispatcher.js
+Services\lib\Eyefinity\
+EyefinityDispatcher.js
 </td>
 <td>
+Gets content from EyefinityApiCalls
+table, divide them in batches, and
+creates job for each batches
+</td>
+<td>
+This job is created by
+‘handleFailedEyefinityApiCalls
+’ job to process failed api 
+calls
 </td>
 </tr>
 <tr>
@@ -141,12 +490,23 @@ Services\lib\Eyefinity\EyefinityDispatcher.js
 8
 </td>
 <td>
-handleFailedEyefinityBatchRecords
+handleFailedEyefinity
+BatchRecords
 </td>
 <td>
-Services\lib\Eyefinity\EyefinityDispatcher.js
+Services\lib\Eyefinity\
+EyefinityDispatcher.js
 </td>
 <td>
+Gets batches from EyefinityBatches
+table whose status is ‘failed’, creates
+new job of ‘EyefinityBatchProcess’ for
+each batch
+</td>
+<td>
+This job is created by
+‘handleFailedEyefinityApiCalls
+’ job to process failed records
 </td>
 </tr>
 <tr>
@@ -154,12 +514,328 @@ Services\lib\Eyefinity\EyefinityDispatcher.js
 9
 </td>
 <td>
-processAppointmentWriteback
+processAppointmentWrite
+back
 </td>
 <td>
-Services\lib\Eyefinity\EyefinityWriteback.js
+Services\lib\Eyefinity\
+EyefinityWriteback.js
 </td>
 <td>
+Gets a list of appointment write backs
+generated from Lensferry. For each
+appt write back, checks latest
+‘confirmed’ value in Eyefinity by
+making an API call, if conflict found,
+mark same as conflict otherwise
+updated that appointment in
+Eyefinity.
+</td>
+<td>
+A timer runs at time defined
+in Environment variable with
+‘EYEFINITY_WRITEBACK_CYCL
+E_INTERVAL’ key (default 1
+minute) and creates this type
+of job
+</td>
+</tr>
+</table>
+
+### Jobs created for RevEHR
+<hr>
+<table>
+<tr>
+<th>
+Serial No
+</th>
+<th>
+Job Type
+</th>
+<th>
+Processing defined in file
+</th>
+<th>
+Purpose of it
+</th>
+<th>
+Inter- Dependencies if any
+</th>
+</tr>
+<tr>
+<td>
+1
+</td>
+<td>
+RevEHRPatientApi
+</td>
+<td>
+Services/lib/RevEHR/
+RevEHRDispatcher.js
+</td>
+<td>
+Created to fetch patient data from
+RevEHR, once data is received in DSS,
+DSS partitions them and divide them
+into batches and stores batches in
+database.
+- Only one job of this type will be
+created for a tenant
+</td>
+<td>
+Created at the time of
+RevEHR patient data sync
+</td>
+</tr>
+<tr>
+<td>
+2
+</td>
+<td>
+RevEHRAppointmentApi
+</td>
+<td>
+Services/lib/RevEHR/
+RevEHRDispatcher.js
+</td>
+<td>
+Created to fetch appointment data from
+RevEHR, once data is received in DSS,
+DSS partitions them and divide them
+into batches and stores batches in
+database.
+- Only one job of this type will be
+created for a tenant
+</td>
+<td>
+Created at the time of
+RevEHR appointment data
+sync
+</td>
+</tr>
+<tr>
+<td>
+3
+</td>
+<td>
+RevEHROrderApi
+</td>
+<td>
+Services/lib/RevEHR/
+RevEHRDispatcher.js
+</td>
+<td>
+Created to fetch order data from
+RevEHR, once data is received in DSS,
+DSS partitions them and divide them
+into batches and stores batches in
+database.
+- Only one job of this type will be
+created for a tenant
+</td>
+<td>
+Created at the time of
+RevEHR order data sync
+</td>
+</tr>
+<tr>
+<td>
+4
+</td>
+<td>
+revEHRBatchProcess
+</td>
+<td>
+Services/lib/RevEHR/
+RevEHRWorker.js
+</td>
+<td>
+Fetches batch content from database
+(which is inserted by above jobs
+–RevEHRPatientApi,
+RevEHRAppointmentApi,
+RevEHROrderApi), creates individual
+entries in revehrbatchinfo table, and
+inserts/updates them in DSS database.
+</td>
+<td>
+Created for processing
+RevEHR
+patient/appointment/orde
+r data in DSS
+</td>
+</tr>
+<tr>
+<td>
+5
+</td>
+<td>
+handleStuckedRevEHRApiCall
+Call
+</td>
+<td>
+Services/lib/RevEHR/
+RevEHRDispatcher.js
+</td>
+<td>
+Fetches the batches from
+RevEHRBatches table who have been
+stucked with ‘InProgress’ status more
+than 1 hour, marks them as ‘Failed’ so
+that they will be process further
+</td>
+<td>
+A timer runs at every 1
+minute and creates this
+type of job
+</td>
+</tr>
+<tr>
+<td>
+6
+</td>
+<td>
+handleFailedRevEHRApiCalls
+</td>
+<td>
+Services\lib\RevEHR\
+RevEHRDispatcher.js
+</td>
+<td>
+Creates ‘handleFailedRevEHRApi’ and
+‘handleFailedRevEHRBatchRecords’ for
+processing failed api call response data
+</td>
+<td>
+A timer runs at every 1
+minute and creates this
+type of job
+</td>
+</tr>
+<tr>
+<td>
+7
+</td>
+<td>
+handleFailedRevEHRApi
+</td>
+<td>
+Services/lib/RevEHR/
+RevEHRDispatcher.js
+</td>
+<td>
+Gets content from RevEHRApiCalls table,
+divide them in batches, and creates job
+for each batches
+</td>
+<td>
+This job is created by
+‘handleFailedRevEHRApiCa
+lls’ job to process failed
+api calls
+</td>
+</tr>
+<tr>
+<td>
+8
+</td>
+<td>
+handleFailedRevEHRBatchRe
+cords
+</td>
+<td>
+Services/lib/RevEHR/
+RevEHRDispatcher.js
+</td>
+<td>
+Gets batches from RevEHRBatches table
+whose status is ‘failed’, creates new job
+of ‘RevEHRBatchProcess’ for each batch
+</td>
+<td>
+This job is created by
+‘handleFailedRevEHRApiCa
+lls’ job to process failed
+records
+</td>
+</tr>
+<tr>
+<td>
+9
+</td>
+<td>
+processAppointmentWriteba
+ck
+</td>
+<td>
+Services\lib\RevEHR\
+RevEHRWriteback.js
+</td>
+<td>
+Gets a list of appointment write backs
+generated from Lensferry. For each appt
+write back, checks latest ‘confirmed’
+value in RevEHR by making an API call, if
+conflict found, mark same as conflict
+otherwise updated that appointment in
+RevEHR.
+</td>
+<td>
+A timer runs at time
+defined in Environment
+variable with
+‘REVEHR_WRITEBACK_CYC
+LE_INTERVAL’ key (default
+1 minute) and creates this
+type of job
+</td>
+</tr>
+</table>
+
+### Job created for appointment write back Acknowledgement (general for all PMS)
+<hr>
+<table>
+<tr>
+<th>
+Serial No
+</th>
+<th>
+Job Type
+</th>
+<th>
+Processing defined in file
+</th>
+<th>
+Purpose of it
+</th>
+<th>
+Inter- Dependencies if any
+</th>
+</tr>
+<tr>
+<td>
+1
+</td>
+<td>
+ApptsWriteBack
+</td>
+<td>
+Services\lib\worker.js
+</td>
+<td>
+Fetches appointment write back requests
+whose write back have been happened in
+PMS and also those who are marked as
+conflict in PMS, send these
+acknowledgements to Lensferry by doing
+Lensferry API call
+</td>
+<td>
+A timer runs
+at every 1
+minute and
+creates this
+job.
 </td>
 </tr>
 </table>
