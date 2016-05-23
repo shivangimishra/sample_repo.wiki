@@ -269,7 +269,8 @@ process failed CSV
 5
 </td>
 <td>
-handleFailedBatchRecords
+handleFailedBatch
+Records
 </td>
 <td>
 Services\lib\dispatcher.js
@@ -311,7 +312,8 @@ Inter- Dependencies if any
 1
 </td>
 <td>
-EyefinityPatientApi
+EyefinityPatient
+Api
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -337,8 +339,8 @@ sync
 2
 </td>
 <td>
-EyefinityAppointment
-api
+EyefinityAppo
+intmentapi
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -364,7 +366,8 @@ data sync
 3
 </td>
 <td>
-EyefinityOrderApi
+EyefinityOrder
+Api
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -390,7 +393,8 @@ sync
 4
 </td>
 <td>
-eyefinityBatchProcess
+eyefinityBatch
+Process
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -417,8 +421,8 @@ data in DSS
 5
 </td>
 <td>
-handleStuckedEyefinity
-ApiCall
+handleStuckedEye
+finityApiCall
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -442,8 +446,8 @@ type of job
 6
 </td>
 <td>
-handleFailedEyefinity
-Api Calls
+handleFailedEye
+finityApiCalls
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -466,8 +470,8 @@ type of job
 7
 </td>
 <td>
-handleFailedEyefinity
-Api
+handleFailed
+EyefinityApi
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -490,8 +494,8 @@ calls
 8
 </td>
 <td>
-handleFailedEyefinity
-BatchRecords
+handleFailedEyefi
+nityBatchRecords
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -514,8 +518,8 @@ This job is created by
 9
 </td>
 <td>
-processAppointmentWrite
-back
+processAppoint
+mentWriteback
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -567,7 +571,8 @@ Inter- Dependencies if any
 1
 </td>
 <td>
-RevEHRPatientApi
+RevEHRPatient
+Api
 </td>
 <td>
 Services/lib/RevEHR/
@@ -592,7 +597,8 @@ RevEHR patient data sync
 2
 </td>
 <td>
-RevEHRAppointmentApi
+RevEHRAppoint
+mentApi
 </td>
 <td>
 Services/lib/RevEHR/
@@ -618,7 +624,8 @@ sync
 3
 </td>
 <td>
-RevEHROrderApi
+RevEHROrder
+Api
 </td>
 <td>
 Services/lib/RevEHR/
@@ -643,7 +650,8 @@ RevEHR order data sync
 4
 </td>
 <td>
-revEHRBatchProcess
+revEHRBatch
+Process
 </td>
 <td>
 Services/lib/RevEHR/
@@ -670,7 +678,8 @@ r data in DSS
 5
 </td>
 <td>
-handleStuckedRevEHRApiCall
+handleStucked
+RevEHRApiCall
 Call
 </td>
 <td>
@@ -695,7 +704,8 @@ type of job
 6
 </td>
 <td>
-handleFailedRevEHRApiCalls
+handleFailedRe
+vEHRApiCalls
 </td>
 <td>
 Services\lib\RevEHR\
@@ -717,7 +727,8 @@ type of job
 7
 </td>
 <td>
-handleFailedRevEHRApi
+handleFailed
+RevEHRApi
 </td>
 <td>
 Services/lib/RevEHR/
@@ -740,8 +751,8 @@ api calls
 8
 </td>
 <td>
-handleFailedRevEHRBatchRe
-cords
+handleFailedRev
+EHRBatchRecords
 </td>
 <td>
 Services/lib/RevEHR/
@@ -764,8 +775,8 @@ records
 9
 </td>
 <td>
-processAppointmentWriteba
-ck
+processAppoint
+mentWriteback
 </td>
 <td>
 Services\lib\RevEHR\
