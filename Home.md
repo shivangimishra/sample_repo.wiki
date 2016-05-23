@@ -54,8 +54,9 @@ masterData
 Queue
 </td>
 <td>
-Services\lib\mas
-terSyncWorker.js
+Services\lib\
+masterSyncWor
+ker.js
 </td>
 <td>
 Gets list of records from
