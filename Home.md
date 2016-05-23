@@ -12,7 +12,8 @@ No
 Job Type
 </th>
 <th>
-Processing defined in file
+Processing defined & 
+creation file name
 </th>
 <th>
 Purpose of it
@@ -83,10 +84,14 @@ Services\lib\
 dispatcher.js
 </td>
 <td>
-If called from ‘processStuckedBatch’,
-updates the status in
+Created for message passing to
+dispatcher and updates the status in
 ‘savedataqueue’ table for each
 record
+It can be called from
+processStuckedBatch/
+saveDataQueue/ masterDataQueue/
+processFailedBatch
 </td>
 <td>
 Created with different
@@ -167,7 +172,8 @@ No
 Job Type
 </th>
 <th>
-Processing defined in file
+Processing defined & 
+creation file name
 </th>
 <th>
 Purpose of it
@@ -320,7 +326,8 @@ No
 Job Type
 </th>
 <th>
-Processing defined in file
+Processing defined & 
+creation file name
 </th>
 <th>
 Purpose of it
@@ -686,7 +693,8 @@ No
 Job Type
 </th>
 <th>
-Processing defined in file
+Processing defined & 
+creation file name
 </th>
 <th>
 Purpose of it
@@ -972,7 +980,8 @@ No
 Job Type
 </th>
 <th>
-Processing defined in file
+Processing defined & 
+creation file name
 </th>
 <th>
 Purpose of it
