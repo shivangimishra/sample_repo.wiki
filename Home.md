@@ -1,22 +1,16 @@
-
 # Jobs created in DSS
-
-### Contents
-Jobs created for Eyefinity..................................................................................................................................	2  
-Jobs created for RevEHR	.................................................................................................................................4  
-Job created for appointment write back Acknowledgement (general for all PMS)............................................	6  
-Jobs created for DSS to Lensferry data transfer	...............................................................................................7  
-### Jobs created for Eyefinity
+ 
+### Jobs created for Officemate Bulk data sync
 <hr>
 <table>
 <tr>
 <th>
 Serial No
 </th>
-<th>
+<th style="width:20.17%">
 Job Type
 </th>
-<th>
+<th style="width:29.17%">
 Processing defined in file
 </th>
 <th>
