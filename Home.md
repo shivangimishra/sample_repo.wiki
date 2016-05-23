@@ -338,8 +338,10 @@ Eyefinity
 PatientApi
 </td>
 <td>
-Services\lib\Eyefinity\
-EyefinityDispatcher.js
+Services\lib\
+Eyefinity\Eye
+finityDispatc
+her.js
 </td>
 <td>
 Created to fetch patient data from
@@ -365,8 +367,10 @@ EyefinityAp
 pointmentapi
 </td>
 <td>
-Services\lib\Eyefinity\
-EyefinityDispatcher.js
+Services\lib\
+Eyefinity\Eye
+finityDispat
+cher.js
 </td>
 <td>
 Created to fetch appointment data
@@ -392,8 +396,10 @@ Eyefinity
 OrderApi
 </td>
 <td>
-Services\lib\Eyefinity\
-EyefinityDispatcher.js
+Services\lib\
+Eyefinity\Eye
+finityDispat
+cher.js
 </td>
 <td>
 Created to fetch order data from
@@ -416,11 +422,14 @@ sync
 </td>
 <td>
 eyefinity
-BatchProcess
+BatchProc
+ess
 </td>
 <td>
-Services\lib\Eyefinity\
-EyefinityWorker.js
+Services\lib\
+Eyefinity\Eye
+finityWorker
+.js
 </td>
 <td>
 Fetches batch content from database
@@ -448,8 +457,10 @@ EyefinityApi
 Call
 </td>
 <td>
-Services\lib\Eyefinity\
-EyefinityDispatcher.js
+Services\lib\
+Eyefinity\Eye
+finityDispatc
+her.js
 </td>
 <td>
 Fetches the batches from
@@ -474,8 +485,10 @@ EyefinityApi
 Calls
 </td>
 <td>
-Services\lib\Eyefinity\
-EyefinityDispatcher.js
+Services\lib\
+Eyefinity\Eye
+finityDispatc
+her.js
 </td>
 <td>
 Creates ‘handleFailedEyefinityApi’ and
@@ -498,8 +511,10 @@ handleFailed
 EyefinityApi
 </td>
 <td>
-Services\lib\Eyefinity\
-EyefinityDispatcher.js
+Services\lib\
+Eyefinity\Eye
+finityDispatc
+her.js
 </td>
 <td>
 Gets content from EyefinityApiCalls
@@ -519,12 +534,14 @@ calls
 </td>
 <td>
 handleFailed
-EyefinityBatch
-Records
+Eyefinity
+BatchRecords
 </td>
 <td>
-Services\lib\Eyefinity\
-EyefinityDispatcher.js
+Services\lib\
+Eyefinity\Eye
+finityDispatc
+her.js
 </td>
 <td>
 Gets batches from EyefinityBatches
@@ -547,8 +564,10 @@ processAppoint
 mentWriteback
 </td>
 <td>
-Services\lib\Eyefinity\
-EyefinityWriteback.js
+Services\lib\
+Eyefinity\Eye
+finityWriteb
+ack.js
 </td>
 <td>
 Gets a list of appointment write backs
