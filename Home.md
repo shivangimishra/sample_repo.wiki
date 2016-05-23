@@ -815,6 +815,11 @@ Inter- Dependencies if any
 RevEHR
 Patient
 Api
+(Jobdata incudes jobdataid,
+uniqueid, userid, passcode,
+wsdlpath, tenantid,
+locationid,undetedsince,
+pagenumber, officeid)
 </td>
 <td>
 Services/
@@ -822,6 +827,7 @@ lib/RevE
 HR/RevEHR
 Dispatcher
 .js
+(Created from same file)
 </td>
 <td>
 Created to fetch patient data from
@@ -846,6 +852,11 @@ RevEHR
 Appoin
 tment
 Api
+(Jobdata incudes jobdataid,
+uniqueid, userid, passcode,
+wsdlpath, tenantid,
+locationid,undetedsince,
+pagenumber, officeid)
 </td>
 <td>
 Services/
@@ -853,6 +864,7 @@ lib/RevE
 HR/RevEH
 RDispatch
 er.js
+(Created from same file)
 </td>
 <td>
 Created to fetch appointment data from
@@ -877,6 +889,11 @@ sync
 RevEHR
 Order
 Api
+(Jobdata includes jobdataid,
+uniqueid, userid, passcode,
+wsdlpath, tenantid,
+locationid,enddate,
+pagenumber)
 </td>
 <td>
 Services/
@@ -884,6 +901,7 @@ lib/RevE
 HR/RevEH
 RDispatch
 er.js
+(Created from same file)
 </td>
 <td>
 Created to fetch order data from
@@ -907,11 +925,18 @@ RevEHR order data sync
 revEHR
 Batch
 Process
+(Jobdata includes jobdataid,
+batchid, apicallid, tenantid,
+locationid, jsonid, uniqueid,
+isretryforerror)
 </td>
 <td>
 Services/lib/
 RevEHR/RevEH
 RWorker.js
+(Created from
+Services/lib/RevEHR/RevEHRD
+ispatcher.js)
 </td>
 <td>
 Fetches batch content from database
@@ -938,11 +963,14 @@ handle
 Stucked
 RevEHR
 ApiCall
+(Jobdata includes jobdataid,
+apicallid, type)
 </td>
 <td>
 Services/lib/
 RevEHR/RevEHR
 Dispatcher.js
+(Created from same file)
 </td>
 <td>
 Fetches the batches from
@@ -965,11 +993,14 @@ type of job
 handleFail
 edRevEHRAp
 iCalls
+(Jobdata includes jobdataid,
+apicallid, uniqueid, type)
 </td>
 <td>
 Services\lib\
 RevEHR\RevEHR
 Dispatcher.js
+(Created from same file)
 </td>
 <td>
 Creates ‘handleFailedRevEHRApi’ and
@@ -990,12 +1021,17 @@ type of job
 handleFa
 iledRev
 EHRApi
+(Jobdata includes jobdataid,
+apicallid, upqueid,
+shouldcheckfornotinsertedba
+tch, type)
 </td>
 <td>
 Services/lib/
 RevEHR/RevEH
 RDispatcher
 .js
+(Created from same file)
 </td>
 <td>
 Gets content from RevEHRApiCalls table,
@@ -1018,12 +1054,15 @@ handleFai
 ledRevEHR
 BatchRecor
 ds
+(Jobdata includes jobdataid,
+apicallid, uniqueid, type)
 </td>
 <td>
 Services/lib/
 RevEHR/RevEH
 RDispatcher
 .js
+(Created from same file)
 </td>
 <td>
 Gets batches from RevEHRBatches table
@@ -1045,11 +1084,16 @@ records
 processAp
 pointment
 Writeback
+(Jobdata includes jobdataid,
+spltid, uniqueid, tenantid,
+locationid, userid, passcode,
+wsdlpath, officeid)
 </td>
 <td>
 Services\lib\
 RevEHR\RevEHR
 Writeback.js
+(Created from same file)
 </td>
 <td>
 Gets a list of appointment write backs
@@ -1100,9 +1144,12 @@ Inter- Dependencies if any
 </td>
 <td>
 ApptsWriteBack
+(No Jobdata)
 </td>
 <td>
 Services\lib\worker.js
+(Created from
+Services/lib/dispatcher.js)
 </td>
 <td>
 Fetches appointment write back requests
