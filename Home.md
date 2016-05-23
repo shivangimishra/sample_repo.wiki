@@ -700,12 +700,14 @@ Inter- Dependencies if any
 1
 </td>
 <td>
-RevEHRPatient
+RevEHR
+Patient
 Api
 </td>
 <td>
-Services/lib/RevEHR/
-RevEHRDispatcher.js
+Services/lib/
+RevEHR/RevEHR
+Dispatcher.js
 </td>
 <td>
 Created to fetch patient data from
@@ -726,12 +728,15 @@ RevEHR patient data sync
 2
 </td>
 <td>
-RevEHRAppoint
-mentApi
+RevEHRAp
+pointment
+Api
 </td>
 <td>
-Services/lib/RevEHR/
-RevEHRDispatcher.js
+Services/lib/
+RevEHR/RevEH
+RDispatcher.
+js
 </td>
 <td>
 Created to fetch appointment data from
@@ -753,12 +758,14 @@ sync
 3
 </td>
 <td>
-RevEHROrder
+RevEHR
+Order
 Api
 </td>
 <td>
-Services/lib/RevEHR/
-RevEHRDispatcher.js
+Services/lib/
+RevEHR/RevEH
+RDispatcher.js
 </td>
 <td>
 Created to fetch order data from
@@ -779,12 +786,14 @@ RevEHR order data sync
 4
 </td>
 <td>
-revEHRBatch
+revEHR
+Batch
 Process
 </td>
 <td>
-Services/lib/RevEHR/
-RevEHRWorker.js
+Services/lib/
+RevEHR/RevEH
+RWorker.js
 </td>
 <td>
 Fetches batch content from database
@@ -807,13 +816,15 @@ r data in DSS
 5
 </td>
 <td>
-handleStucked
-RevEHRApiCall
-Call
+handle
+Stucked
+RevEHR
+ApiCall
 </td>
 <td>
-Services/lib/RevEHR/
-RevEHRDispatcher.js
+Services/lib/
+RevEHR/RevEHR
+Dispatcher.js
 </td>
 <td>
 Fetches the batches from
@@ -833,12 +844,14 @@ type of job
 6
 </td>
 <td>
-handleFailedRe
-vEHRApiCalls
+handleFail
+edRevEHRAp
+iCalls
 </td>
 <td>
-Services\lib\RevEHR\
-RevEHRDispatcher.js
+Services\lib\
+RevEHR\RevEHR
+Dispatcher.js
 </td>
 <td>
 Creates ‘handleFailedRevEHRApi’ and
@@ -856,12 +869,15 @@ type of job
 7
 </td>
 <td>
-handleFailed
-RevEHRApi
+handleFa
+iledRev
+EHRApi
 </td>
 <td>
-Services/lib/RevEHR/
-RevEHRDispatcher.js
+Services/lib/
+RevEHR/RevEH
+RDispatcher
+.js
 </td>
 <td>
 Gets content from RevEHRApiCalls table,
@@ -880,12 +896,16 @@ api calls
 8
 </td>
 <td>
-handleFailedRev
-EHRBatchRecords
+handleFai
+ledRevEHR
+BatchRecor
+ds
 </td>
 <td>
-Services/lib/RevEHR/
-RevEHRDispatcher.js
+Services/lib/
+RevEHR/RevEH
+RDispatcher
+.js
 </td>
 <td>
 Gets batches from RevEHRBatches table
@@ -904,12 +924,14 @@ records
 9
 </td>
 <td>
-processAppoint
-mentWriteback
+processAp
+pointment
+Writeback
 </td>
 <td>
-Services\lib\RevEHR\
-RevEHRWriteback.js
+Services\lib\
+RevEHR\RevEHR
+Writeback.js
 </td>
 <td>
 Gets a list of appointment write backs
