@@ -705,9 +705,11 @@ Patient
 Api
 </td>
 <td>
-Services/lib/
-RevEHR/RevEHR
-Dispatcher.js
+Services/
+lib/RevE
+HR/RevEHR
+Dispatcher
+.js
 </td>
 <td>
 Created to fetch patient data from
@@ -728,15 +730,17 @@ RevEHR patient data sync
 2
 </td>
 <td>
-RevEHRAp
-pointment
+RevEHR
+Appoin
+tment
 Api
 </td>
 <td>
-Services/lib/
-RevEHR/RevEH
-RDispatcher.
-js
+Services/
+lib/RevE
+HR/RevEH
+RDispatch
+er.js
 </td>
 <td>
 Created to fetch appointment data from
@@ -763,9 +767,11 @@ Order
 Api
 </td>
 <td>
-Services/lib/
-RevEHR/RevEH
-RDispatcher.js
+Services/
+lib/RevE
+HR/RevEH
+RDispatch
+er.js
 </td>
 <td>
 Created to fetch order data from
