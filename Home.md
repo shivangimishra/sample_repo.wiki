@@ -5,7 +5,8 @@
 <table>
 <tr>
 <th>
-Serial No
+Serial
+No
 </th>
 <th>
 Job Type
@@ -150,7 +151,8 @@ type for each failed batch
 <table>
 <tr>
 <th>
-Serial No
+Serial
+No
 </th>
 <th>
 Job Type
@@ -292,7 +294,8 @@ job to process failed records
 <table>
 <tr>
 <th>
-Serial No
+Serial
+No
 </th>
 <th>
 Job Type
@@ -551,7 +554,8 @@ of job
 <table>
 <tr>
 <th>
-Serial No
+Serial
+No
 </th>
 <th>
 Job Type
@@ -808,7 +812,8 @@ type of job
 <table>
 <tr>
 <th>
-Serial No
+Serial
+No
 </th>
 <th>
 Job Type
