@@ -359,8 +359,9 @@ type will be
 created for a tenant
 </td>
 <td>
-Created at the time of
-Eyefinity patient data 
+Created at the
+time of Eyefinity
+patient data 
 sync
 </td>
 </tr>
@@ -397,8 +398,9 @@ this type will be
 created for a tenant
 </td>
 <td>
-Created at the time of
-Eyefinity appointment 
+Created at the
+time of Eyefin
+ity appointment 
 data sync
 </td>
 </tr>
@@ -433,8 +435,9 @@ be created for a
 tenant
 </td>
 <td>
-Created at the time of
-Eyefinity order data 
+Created at the
+time of Eyefin
+ity order data 
 sync
 </td>
 </tr>
@@ -470,9 +473,12 @@ inserts/updates them
 in DSS database.
 </td>
 <td>
-Created for processing
+Created for
+processing
 Eyefinity
-patient/appointment/order
+patient/
+appointment
+/order
 data in DSS
 </td>
 </tr>
@@ -505,8 +511,10 @@ that they will be process
 further
 </td>
 <td>
-A timer runs at every 1
-minute and creates this
+A timer runs
+at every 1
+minute and
+creates this
 type of job
 </td>
 </tr>
@@ -529,9 +537,13 @@ spatc
 her.js
 </td>
 <td>
-Creates ‘handleFailedEyefinityApi’ and
-‘handleFailedEyefinityBatchRecords’
-for processing failed api call response
+Creates ‘handle
+FailedEyefinityApi’
+and
+‘handleFailed
+EyefinityBatchRecords’
+for processing failed
+api call response
 data
 </td>
 <td>
@@ -566,9 +578,12 @@ creates job for
 each batches
 </td>
 <td>
-This job is created by
-‘handleFailedEyefinityApiCalls
-’ job to process failed api 
+This job is 
+created by
+‘handleFailed
+EyefinityApiCalls
+’ job to process
+failed api 
 calls
 </td>
 </tr>
@@ -600,9 +615,12 @@ BatchProcess’ for
 each batch
 </td>
 <td>
-This job is created by
-‘handleFailedEyefinityApiCalls
-’ job to process failed records
+This job is 
+created by
+‘handleFailed
+EyefinityApiCalls
+’ job to process
+failed records
 </td>
 </tr>
 <tr>
@@ -641,11 +659,16 @@ appointment in
 Eyefinity.
 </td>
 <td>
-A timer runs at time defined
-in Environment variable with
-‘EYEFINITY_WRITEBACK_CYCL
-E_INTERVAL’ key (default 1
-minute) and creates this type
+A timer runs 
+at time defined
+in Environment 
+variable with
+‘EYEFINITY_WRIT
+EBACK_CYCL
+E_INTERVAL’ 
+key (default 1
+minute) and 
+creates this type
 of job
 </td>
 </tr>
