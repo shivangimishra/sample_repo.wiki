@@ -29,7 +29,8 @@ Inter- Dependencies if any
 saveDataQueue
 </td>
 <td>
-Services\lib\worker.js
+Services\lib\
+worker.js
 </td>
 <td>
 Gets list of records from
@@ -100,7 +101,8 @@ processStucked
 Batch
 </td>
 <td>
-Services\lib\worker.js
+Services\lib\
+worker.js
 </td>
 <td>
 Gets list of records from
@@ -130,7 +132,8 @@ processFailed
 Batch
 </td>
 <td>
-Services\lib\worker.js
+Services\lib\
+worker.js
 </td>
 <td>
 Gets list of records from
