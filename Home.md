@@ -28,6 +28,7 @@ Inter- Dependencies if any
 </td>
 <td>
 saveDataQueue
+(Jobdata includes batchId)
 </td>
 <td>
 Services\lib\
@@ -53,6 +54,7 @@ created
 <td>
 masterData
 Queue
+(Jobdata includes batchId)
 </td>
 <td>
 Services\lib\
@@ -78,6 +80,9 @@ is created
 </td>
 <td>
 messageQueue
+(Jobdata includes
+messageType, batchId, status,
+optionalData)
 </td>
 <td>
 Services\lib\
@@ -106,6 +111,7 @@ job accordingly
 <td>
 processStucked
 Batch
+(Jobdata includes batchId)
 </td>
 <td>
 Services\lib\
@@ -137,6 +143,7 @@ each stucked batch
 <td>
 processFailed
 Batch
+(Jobdata includes batchId)
 </td>
 <td>
 Services\lib\
