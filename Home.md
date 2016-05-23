@@ -50,11 +50,12 @@ created
 2
 </td>
 <td>
-masterDataQueue
+masterData
+Queue
 </td>
 <td>
-Services\lib\master
-SyncWorker.js
+Services\lib\mas
+terSyncWorker.js
 </td>
 <td>
 Gets list of records from
