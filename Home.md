@@ -55,8 +55,8 @@ Queue
 </td>
 <td>
 Services\lib\
-masterSyncWor
-ker.js
+masterSync
+Worker.js
 </td>
 <td>
 Gets list of records from
