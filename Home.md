@@ -347,12 +347,15 @@ Dispatcher
 .js
 </td>
 <td>
-Created to fetch patient data from
-Eyefinity, once data is received in DSS,
-DSS partitions them and divide them
-into batches and stores batches in
-database.
-Only one job of this type will be
+Created to fetch patient
+data from Eyefinity,
+once data is received in
+DSS,DSS partitions them 
+and divide them into 
+batches and stores 
+batches in database.
+Only one job of this
+type will be
 created for a tenant
 </td>
 <td>
@@ -379,12 +382,18 @@ spatcher
 .js
 </td>
 <td>
-Created to fetch appointment data
-from Eyefinity, once data is received in
-DSS, DSS partitions them and divide
-them into batches and stores batches
+Created to fetch 
+appointment data
+from Eyefinity, 
+once data is 
+received in
+DSS, DSS partitions
+them and divide
+them into batches
+and stores batches
 in database.
-Only one job of this type will be
+Only one job of 
+this type will be
 created for a tenant
 </td>
 <td>
@@ -410,13 +419,18 @@ spatcher
 .js
 </td>
 <td>
-Created to fetch order data from
-Eyefinity, once data is received in DSS,
-DSS partitions them and divide them
-into batches and stores batches in
+Created to fetch order
+data from Eyefinity,
+once data is received
+in DSS,DSS partitions
+them and divide them
+into batches and 
+stores batches in
 database.
-Only one job of this type will 
-be created for a tenant
+Only one job of this
+type will 
+be created for a 
+tenant
 </td>
 <td>
 Created at the time of
@@ -442,13 +456,18 @@ Worker
 .js
 </td>
 <td>
-Fetches batch content from database
-(which is inserted by above jobs
+Fetches batch content
+from database
+(which is inserted 
+by above jobs
 –EyefinityPatientApi,
 EyefinityAppointmentApi,
-EyefinityOrderApi), creates individual
-entries in Eyefinitybatchinfo table, and
-inserts/updates them in DSS database.
+EyefinityOrderApi),
+creates individual
+entries in Eyefinity
+batchinfo table, and
+inserts/updates them
+in DSS database.
 </td>
 <td>
 Created for processing
@@ -475,11 +494,15 @@ finityDis
 patcher.js
 </td>
 <td>
-Fetches the batches from
-EyefinityBatches table who have been
-stucked with ‘InProgress’ status more
-than 1 hour, marks them as ‘Failed’ so
-that they will be process further
+Fetches the batches
+from EyefinityBatches
+table who have been
+stucked with 
+‘InProgress’ status more
+than 1 hour, marks them
+as ‘Failed’ so
+that they will be process 
+further
 </td>
 <td>
 A timer runs at every 1
@@ -535,9 +558,12 @@ spatc
 her.js
 </td>
 <td>
-Gets content from EyefinityApiCalls
-table, divide them in batches, and
-creates job for each batches
+Gets content from 
+EyefinityApiCalls
+table, divide them
+in batches, and
+creates job for 
+each batches
 </td>
 <td>
 This job is created by
@@ -565,9 +591,12 @@ finityDis
 patcher.js
 </td>
 <td>
-Gets batches from EyefinityBatches
-table whose status is ‘failed’, creates
-new job of ‘EyefinityBatchProcess’ for
+Gets batches from 
+EyefinityBatches
+table whose status 
+is ‘failed’, creates
+new job of ‘Eyefinity
+BatchProcess’ for
 each batch
 </td>
 <td>
@@ -594,13 +623,21 @@ finityWri
 teback.js
 </td>
 <td>
-Gets a list of appointment write backs
-generated from Lensferry. For each
-appt write back, checks latest
-‘confirmed’ value in Eyefinity by
-making an API call, if conflict found,
-mark same as conflict otherwise
-updated that appointment in
+Gets a list of 
+appointment write 
+backs generated 
+from Lensferry. 
+For each appt 
+write back, 
+checks latest
+‘confirmed’ value
+ in Eyefinity by
+making an API call, 
+if conflict found,
+mark same as 
+conflict otherwise
+updated that 
+appointment in
 Eyefinity.
 </td>
 <td>
