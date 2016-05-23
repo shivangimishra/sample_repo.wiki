@@ -52,7 +52,8 @@ created
 masterDataQueue
 </td>
 <td>
-Services\lib\masterSyncWorker.js
+Services\lib\master
+SyncWorker.js
 </td>
 <td>
 Gets list of records from
@@ -75,7 +76,8 @@ is created
 messageQueue
 </td>
 <td>
-Services\lib\dispatcher.js
+Services\lib\
+dispatcher.js
 </td>
 <td>
 If called from ‘processStuckedBatch’,
@@ -94,7 +96,8 @@ job accordingly
 4
 </td>
 <td>
-processStuckedBatch
+processStucked
+Batch
 </td>
 <td>
 Services\lib\worker.js
@@ -123,7 +126,8 @@ each stucked batch
 5
 </td>
 <td>
-processFailedBatch
+processFailed
+Batch
 </td>
 <td>
 Services\lib\worker.js
