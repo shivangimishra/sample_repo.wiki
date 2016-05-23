@@ -181,10 +181,12 @@ Inter- Dependencies if any
 1
 </td>
 <td>
-csvBatchProcess
+csvBatch
+Process
 </td>
 <td>
-Services\lib\worker.js
+Services\lib\
+worker.js
 </td>
 <td>
 Get records from ‘csvbatchinfo’ table
@@ -207,10 +209,12 @@ are created per batch wise.
 2
 </td>
 <td>
-handleStuckedCsv
+handleStucked
+Csv
 </td>
 <td>
-Services\lib\dispatcher.js
+Services\lib\
+dispatcher.js
 </td>
 <td>
 Fetches list of records from ‘csvinfo’
@@ -232,10 +236,12 @@ each
 3
 </td>
 <td>
-handleFailureMode
+handleFailure
+Mode
 </td>
 <td>
-Services\lib\dispatcher.js
+Services\lib\
+dispatcher.js
 </td>
 <td>
 Gets the list of all failed ‘csvinfo’
@@ -255,10 +261,12 @@ makes job of this type for each
 4
 </td>
 <td>
-handleFailedCsv
+handleFailed
+Csv
 </td>
 <td>
-Services\lib\dispatcher.js
+Services\lib\
+dispatcher.js
 </td>
 <td>
 Gets content of failed ‘csvinfo’ record,
@@ -280,11 +288,13 @@ process failed CSV
 5
 </td>
 <td>
-handleFailedBatch
+handleFailed
+Batch
 Records
 </td>
 <td>
-Services\lib\dispatcher.js
+Services\lib\
+dispatcher.js
 </td>
 <td>
 Gets list of ‘failed’ batches, if any if its
