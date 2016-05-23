@@ -334,8 +334,8 @@ Inter- Dependencies if any
 1
 </td>
 <td>
-EyefinityPatient
-Api
+Eyefinity
+PatientApi
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -361,8 +361,8 @@ sync
 2
 </td>
 <td>
-EyefinityAppo
-intmentapi
+EyefinityAp
+pointmentapi
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -388,8 +388,8 @@ data sync
 3
 </td>
 <td>
-EyefinityOrder
-Api
+Eyefinity
+OrderApi
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -415,8 +415,8 @@ sync
 4
 </td>
 <td>
-eyefinityBatch
-Process
+eyefinity
+BatchProcess
 </td>
 <td>
 Services\lib\Eyefinity\
@@ -443,8 +443,8 @@ data in DSS
 5
 </td>
 <td>
-handleStuckedEye
-finityApiCall
+handleStucked
+EyefinityApiCall
 </td>
 <td>
 Services\lib\Eyefinity\
