@@ -56,8 +56,7 @@ created
 2
 </td>
 <td>
-masterData
-Queue
+masterDataQueue
 (Jobdata includes batchId)
 </td>
 <td>
@@ -124,13 +123,11 @@ job accordingly
 4
 </td>
 <td>
-processStucked
-Batch
+processStuckedBatch
 (Jobdata includes batchId)
 </td>
 <td>
-Services\lib\
-worker.js
+Services\lib\worker.js
 (Created from
 exports.dispatchTask
 function of
