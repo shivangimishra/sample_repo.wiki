@@ -31,8 +31,7 @@ saveDataQueue
 (Jobdata includes batchId)
 </td>
 <td>
-Services\lib\
-worker.js
+Services\lib\worker.js
 (Created from
 exports.dispatchTask
 function of
@@ -62,8 +61,7 @@ Queue
 (Jobdata includes batchId)
 </td>
 <td>
-Services\lib\
-masterSync
+Services\lib\masterSync
 Worker.js
 (Created from
 exports.dispatchTask
@@ -163,13 +161,11 @@ each stucked batch
 5
 </td>
 <td>
-processFailed
-Batch
+processFailedBatch
 (Jobdata includes batchId)
 </td>
 <td>
-Services\lib\
-worker.js
+Services\lib\worker.js
 (Created from
 exports.dispatchTask
 function of
@@ -221,15 +217,13 @@ Inter- Dependencies if any
 1
 </td>
 <td>
-csvBatch
-Process
+csvBatchProcess
 (Jobdata includes batchid,
 csvid, locationid, jsonid,
 uniqueid, isretryforerror)
 </td>
 <td>
-Services\lib\
-worker.js
+Services\lib\worker.js
 (Created from
 Services\lib\dispatcher.js)
 </td>
@@ -254,14 +248,12 @@ are created per batch wise.
 2
 </td>
 <td>
-handleStucked
-Csv
+handleStuckedCsv
 (Jobdata includes csvid,
 type)
 </td>
 <td>
-Services\lib\
-dispatcher.js
+Services\lib\dispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -284,14 +276,12 @@ each
 3
 </td>
 <td>
-handleFailure
-Mode
+handleFailureMode
 (Jobdata includes csvid,
 uniqueid, type)
 </td>
 <td>
-Services\lib\
-dispatcher.js
+Services\lib\dispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -312,16 +302,14 @@ makes job of this type for each
 4
 </td>
 <td>
-handleFailed
-Csv
+handleFailedCsv
 (Jobdata includes csvid,
 uniqueid,
 shouldcheckfornotinsertedb
 atch, type)
 </td>
 <td>
-Services\lib\
-dispatcher.js
+Services\lib\dispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -344,14 +332,12 @@ process failed CSV
 5
 </td>
 <td>
-handleFailed
-Batch Records
+handleFailedBatchRecords
 (Jobdata includes csvid,
 uniqueid, type)
 </td>
 <td>
-Services\lib\
-dispatcher.js
+Services\lib\dispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -393,9 +379,7 @@ Inter- Dependencies if any
 1
 </td>
 <td>
-Eyefin
-ityPat
-ientApi
+EyefinityPatientApi
 (Jobdata includes
 uniqueid, accesstoken,
 tenantid, locationid,
@@ -405,12 +389,8 @@ pageno, officeid,
 refreshtoken, clientid)
 </td>
 <td>
-Services\
-lib\
-Eyefinity
-\Eyefinity
-Dispatcher
-.js
+Services\lib\Eyefinity
+\EyefinityDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -437,9 +417,7 @@ sync
 2
 </td>
 <td>
-Eyefinity
-Appointm
-entapi
+EyefinityAppointmentapi
 (Jobdata includes
 uniqueid, accesstoken,
 tenantid, locationid,
@@ -448,12 +426,8 @@ tolastmodifieddate,
 providerid, pageno )
 </td>
 <td>
-Services\
-lib\Eyefi
-nity\Eye
-finityDi
-spatcher
-.js
+Services\lib\Eyefinity\
+EyefinityDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -483,8 +457,7 @@ data sync
 3
 </td>
 <td>
-Eyefinity
-OrderApi
+EyefinityOrderApi
 (Jobdata includes
 uniqueid, accesstoken,
 tenantid, locationid,
@@ -493,12 +466,8 @@ tolastmodifieddate,
 pageno)
 </td>
 <td>
-Services\
-lib\Eyefi
-nity\Eye
-finityDi
-spatcher
-.js
+Services\lib\Eyefinity
+\EyefinityDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -527,21 +496,15 @@ sync
 4
 </td>
 <td>
-eyefinit
-yBatchPr
-ocess
+eyefinityBatchProcess
 (Jobdata includes batchid,
 apicallid, tenantid,
 locationid, jsonid,
 uniqueid, isretryforerror)
 </td>
 <td>
-Services\
-lib\Eyefi
-nity\Eye
-finity
-Worker
-.js
+Services\lib\Eyefinity
+\EyefinityWorker.js
 (Created from
 Services\lib\Eyefinity\EyefinityDi
 spatcher.js)
@@ -575,19 +538,13 @@ data in DSS
 5
 </td>
 <td>
-handleStu
-ckedEyef
-inityApi
-Call
+handleStuckedEyefinityApiCall
 (Jobdata includes
 jobdataid, apicallid, type)
 </td>
 <td>
-Services\
-lib\Eyef
-inity\Eye
-finityDis
-patcher.js
+Services\lib\Eyefinity
+\EyefinityDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -614,21 +571,14 @@ type of job
 6
 </td>
 <td>
-handleFa
-iledEye
-finityApi
-Calls
+handleFailedEyefinityApiCalls
 (Jobdata includes
 jobdataid, apicallid,
 uniqueid, type)
 </td>
 <td>
-Services\
-lib\Eyef
-inity\Eye
-finityDi
-spatc
-her.js
+Services\lib\Eyefinity\
+EyefinityDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -652,9 +602,7 @@ type of job
 7
 </td>
 <td>
-handleFa
-iledEyef
-inityApi
+handleFailedEyefinityApi
 (Jobdata includes
 jobdataid, apicallid,
 uniqueid,
@@ -662,12 +610,8 @@ shouldcheckfornotinserte
 dbatch, type)
 </td>
 <td>
-Services\
-lib\Eyef
-inity\Eye
-finityDi
-spatc
-her.js
+Services\lib\Eyefinity\
+EyefinityDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -693,21 +637,14 @@ calls
 8
 </td>
 <td>
-handle
-Failed
-Eyefini
-tyBatch
-Records
+handleFailedEyefinityBatchRecords
 (Jobdata includes
 jobdataid, apicallid,
 uniqueid, type)
 </td>
 <td>
-Services\
-lib\Eyefi
-nity\Eye
-finityDis
-patcher.js
+Services\lib\Eyefinity\
+EyefinityDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -733,10 +670,7 @@ failed records
 9
 </td>
 <td>
-process
-Appoint
-mentWri
-teback
+processAppointmentWriteback
 (Jobdata includes
 jobdataid, spltid,
 uniqueid, tenantid,
@@ -744,11 +678,8 @@ locationid, accesstoken,
 officeid)
 </td>
 <td>
-Services\
-lib\Eyefi
-nity\Eye
-finityWri
-teback.js
+Services\lib\Eyefinity\
+EyefinityWriteback.js
 (Created from same file)
 </td>
 <td>
@@ -812,9 +743,7 @@ Inter- Dependencies if any
 1
 </td>
 <td>
-RevEHR
-Patient
-Api
+RevEHRPatientApi
 (Jobdata incudes jobdataid,
 uniqueid, userid, passcode,
 wsdlpath, tenantid,
@@ -822,11 +751,8 @@ locationid,undetedsince,
 pagenumber, officeid)
 </td>
 <td>
-Services/
-lib/RevE
-HR/RevEHR
-Dispatcher
-.js
+Services/lib/RevEHR/
+RevEHRDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -848,10 +774,7 @@ RevEHR patient data sync
 2
 </td>
 <td>
-RevEHR
-Appoin
-tment
-Api
+RevEHRAppointmentApi
 (Jobdata incudes jobdataid,
 uniqueid, userid, passcode,
 wsdlpath, tenantid,
@@ -859,11 +782,8 @@ locationid,undetedsince,
 pagenumber, officeid)
 </td>
 <td>
-Services/
-lib/RevE
-HR/RevEH
-RDispatch
-er.js
+Services/lib/RevEHR/
+RevEHRDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -886,9 +806,7 @@ sync
 3
 </td>
 <td>
-RevEHR
-Order
-Api
+RevEHROrderApi
 (Jobdata includes jobdataid,
 uniqueid, userid, passcode,
 wsdlpath, tenantid,
@@ -896,11 +814,8 @@ locationid,enddate,
 pagenumber)
 </td>
 <td>
-Services/
-lib/RevE
-HR/RevEH
-RDispatch
-er.js
+Services/lib/RevEHR/
+RevEHRDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -922,18 +837,15 @@ RevEHR order data sync
 4
 </td>
 <td>
-revEHR
-Batch
-Process
+revEHRBatchProcess
 (Jobdata includes jobdataid,
 batchid, apicallid, tenantid,
 locationid, jsonid, uniqueid,
 isretryforerror)
 </td>
 <td>
-Services/lib/
-RevEHR/RevEH
-RWorker.js
+Services/lib/RevEHR/
+RevEHRWorker.js
 (Created from
 Services/lib/RevEHR/RevEHRD
 ispatcher.js)
@@ -959,17 +871,13 @@ r data in DSS
 5
 </td>
 <td>
-handle
-Stucked
-RevEHR
-ApiCall
+handleStuckedRevEHRApiCall
 (Jobdata includes jobdataid,
 apicallid, type)
 </td>
 <td>
-Services/lib/
-RevEHR/RevEHR
-Dispatcher.js
+Services/lib/RevEHR/
+RevEHRDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -990,16 +898,13 @@ type of job
 6
 </td>
 <td>
-handleFail
-edRevEHRAp
-iCalls
+handleFailedRevEHRApiCalls
 (Jobdata includes jobdataid,
 apicallid, uniqueid, type)
 </td>
 <td>
-Services\lib\
-RevEHR\RevEHR
-Dispatcher.js
+Services\lib\RevEHR\
+RevEHRDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -1018,19 +923,15 @@ type of job
 7
 </td>
 <td>
-handleFa
-iledRev
-EHRApi
+handleFailedRevEHRApi
 (Jobdata includes jobdataid,
 apicallid, upqueid,
 shouldcheckfornotinsertedba
 tch, type)
 </td>
 <td>
-Services/lib/
-RevEHR/RevEH
-RDispatcher
-.js
+Services/lib/RevEHR/
+RevEHRDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -1050,18 +951,13 @@ api calls
 8
 </td>
 <td>
-handleFai
-ledRevEHR
-BatchRecor
-ds
+handleFailedRevEHRBatchRecords
 (Jobdata includes jobdataid,
 apicallid, uniqueid, type)
 </td>
 <td>
-Services/lib/
-RevEHR/RevEH
-RDispatcher
-.js
+Services/lib/RevEHR/
+RevEHRDispatcher.js
 (Created from same file)
 </td>
 <td>
@@ -1081,18 +977,15 @@ records
 9
 </td>
 <td>
-processAp
-pointment
-Writeback
+processAppointmentWriteback
 (Jobdata includes jobdataid,
 spltid, uniqueid, tenantid,
 locationid, userid, passcode,
 wsdlpath, officeid)
 </td>
 <td>
-Services\lib\
-RevEHR\RevEHR
-Writeback.js
+Services\lib\RevEHR\
+RevEHRWriteback.js
 (Created from same file)
 </td>
 <td>
