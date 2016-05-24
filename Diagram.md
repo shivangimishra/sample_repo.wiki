@@ -1,1 +1,1 @@
-![](desktop/Rev EHR fetch patient data - Component diagram)
+(desktop\\Rev EHR fetch patient data - Component diagram)
